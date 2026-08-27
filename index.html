@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="百城风华：从地图出发，阅读中国365座城市的365个历史地标。" />
+    <title>百城风华 · 一城一地</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" href="./" aria-label="一城一地首页">
+          <span class="brand-mark">一</span>
+          <span><strong>一城一地</strong><small>城市人文志</small></span>
+        </a>
+        <nav class="main-nav" aria-label="主导航">
+          <a class="active" href="#map-section">百城风华</a>
+          <a href="#city-list">城市索引</a>
+          <a href="#about">关于栏目</a>
+        </nav>
+        <div class="header-note"><span class="status-dot"></span>正在读 · 第 <b id="header-city-number">01</b> 城</div>
+      </header>
+
+      <main>
+        <section class="intro" id="about">
+          <div class="intro-copy">
+            <p class="eyebrow">365 CITIES / 365 LANDMARKS</p>
+            <h1>百城<br /><em>风华</em></h1>
+            <p class="intro-lede">从地图展开，沿着一座地标的时间纹理，重新认识一座城。</p>
+            <p class="intro-body">城市不是坐标的集合。我们为每座城市选取一处地标，寻找建筑、河流与人如何共同留下回声。</p>
+            <div class="intro-meta"><span>365</span> 座城市&nbsp;&nbsp;·&nbsp;&nbsp;<span>365</span> 个地标&nbsp;&nbsp;·&nbsp;&nbsp;一张人文地图</div>
+          </div>
+          <div class="intro-aside">
+            <div class="edition-label">VOL. 01 / 2026</div>
+            <div class="compass" aria-hidden="true"><span>N</span><i></i><span>E</span><i></i><span>S</span><i></i><span>W</span></div>
+            <p>“一城一地”，不追逐景点的热闹，只记录那些仍在替城市说话的地方。</p>
+          </div>
+        </section>
+
+        <section class="map-section" id="map-section" aria-labelledby="map-title">
+          <div class="section-heading">
+            <div><p class="eyebrow">THE HUMAN MAP</p><h2 id="map-title">在地图上，遇见一座城</h2></div>
+            <div class="map-count"><strong id="visible-count">365</strong><span>/ 365 城已收录</span></div>
+          </div>
+          <div class="map-toolbar">
+            <div class="region-tabs" role="tablist" aria-label="按区域筛选">
+              <button class="region-tab active" type="button" data-region="全部" role="tab" aria-selected="true">全部</button>
+              <button class="region-tab" type="button" data-region="华北" role="tab" aria-selected="false">华北</button>
+              <button class="region-tab" type="button" data-region="东北" role="tab" aria-selected="false">东北</button>
+              <button class="region-tab" type="button" data-region="华东" role="tab" aria-selected="false">华东</button>
+              <button class="region-tab" type="button" data-region="华中" role="tab" aria-selected="false">华中</button>
+              <button class="region-tab" type="button" data-region="华南" role="tab" aria-selected="false">华南</button>
+              <button class="region-tab" type="button" data-region="西南" role="tab" aria-selected="false">西南</button>
+              <button class="region-tab" type="button" data-region="西北" role="tab" aria-selected="false">西北</button>
+            </div>
+            <label class="search-box"><span aria-hidden="true">⌕</span><input id="city-search" type="search" placeholder="搜索城市或地标" aria-label="搜索城市或地标" /><button id="clear-search" type="button" aria-label="清除搜索" hidden>×</button></label>
+          </div>
+          <div class="map-layout">
+            <div class="map-panel">
+              <div class="map-legend"><span><i class="legend-dot"></i>已收录地标</span><span><i class="legend-line"></i>沿江、沿海城市脉络</span></div>
+              <div class="china-map" id="china-map" tabindex="0" aria-label="中国城市人文地图，可拖动、缩放和聚焦城市">
+                <div class="map-stage" id="map-stage">
+                  <svg viewBox="0 0 800 560" role="img" aria-label="中国全景地图轮廓与城市经纬度节点">
+                    <defs><pattern id="map-grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M 36 0 L 0 0 0 36" fill="none" stroke="#d5d3c9" stroke-width="0.7" opacity=".45" /></pattern></defs>
+                    <rect width="800" height="560" fill="url(#map-grid)" />
+                    <g id="map-geometry" aria-label="中国省级行政区轮廓"></g>
+                    <text class="map-label" x="510" y="211">华北平原</text><text class="map-label" x="382" y="340">长江</text><text class="map-label" x="174" y="293">青藏高原</text><text class="map-label" x="578" y="414">南海</text>
+                  </svg>
+                  <div id="map-nodes"></div>
+                </div>
+                <div class="map-controls" aria-label="地图缩放控制">
+                  <button class="map-control" id="map-zoom-in" type="button" aria-label="放大地图" title="放大地图">+</button>
+                  <span class="map-zoom-value" id="map-zoom-value" aria-live="polite">100%</span>
+                  <button class="map-control" id="map-zoom-out" type="button" aria-label="缩小地图" title="缩小地图">−</button>
+                  <button class="map-control map-reset" id="map-zoom-reset" type="button" aria-label="重置地图视图" title="重置地图视图">↺</button>
+                </div>
+                <div class="map-scale"><span>0</span><i></i><span>500 km</span></div>
+              </div>
+              <p class="map-caption">365个真实经纬度坐标，像365枚留在大地上的书签。点击任意节点，打开它的时间与回声。</p>
+            </div>
+            <aside class="landmark-detail" id="landmark-detail" aria-live="polite">
+              <div class="detail-kicker"><span id="detail-region">华北 · 河北</span><span id="detail-index">01 / 365</span></div>
+              <div class="detail-image-wrap"><img id="detail-image" src="assets/landmarks/beijing.jpg" alt="北京故宫实景图" /><a class="image-credit" id="image-credit" href="#" target="_blank" rel="noreferrer">IMAGE ARCHIVE / 001</a></div>
+              <div class="detail-content"><p class="detail-era" id="detail-era">1703 · 清代皇家园林</p><h3 id="detail-landmark">避暑山庄</h3><p class="detail-city" id="detail-city">承德 · 河北</p><div class="detail-rule"></div><p class="detail-label">地标解读</p><p class="detail-history" id="detail-history"></p><p class="detail-reading" id="detail-reading"></p><div class="detail-tags" id="detail-tags"></div></div>
+              <button class="detail-close" id="detail-close" type="button" aria-label="关闭地标详情">×</button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="city-index" id="city-list" aria-labelledby="index-title">
+          <div class="section-heading index-heading"><div><p class="eyebrow">THE CITY INDEX</p><h2 id="index-title">365城，365处回望</h2></div><p class="index-note">按区域浏览全部收录地标</p></div>
+          <div class="city-grid" id="city-grid"></div>
+          <div class="empty-state" id="empty-state" hidden><span>⌁</span><h3>没有找到这座城</h3><p>换一个城市名、地标名，或清除筛选再试。</p></div>
+        </section>
+      </main>
+      <footer class="site-footer"><span>一城一地 · 百城风华</span><span>以地标为页，以城市为章</span><span>© 2026</span></footer>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

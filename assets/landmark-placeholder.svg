@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760">
+  <rect width="1200" height="760" fill="#b9c4b8"/>
+  <path d="M0 500 C210 445 310 524 490 468 S820 426 1200 490 V760 H0Z" fill="#a5b29f"/>
+  <path d="M0 598 C220 536 330 602 555 557 S912 536 1200 578 V760 H0Z" fill="#8e9f91" opacity=".78"/>
+  <path d="M185 466 L185 365 270 299 355 365 355 466 M145 466 H395 M220 343 V466 M320 343 V466 M500 466 V339 L590 282 680 339 V466 M460 466 H720 M535 324 V466 M645 324 V466" fill="none" stroke="#e9e5d8" stroke-width="12" opacity=".92"/>
+  <path d="M0 530 H1200" stroke="#d7dbcf" stroke-width="3" opacity=".7"/>
+  <circle cx="967" cy="160" r="69" fill="#e3d4b6" opacity=".72"/>
+  <text x="600" y="650" fill="#e9e5d8" text-anchor="middle" font-family="serif" font-size="28" letter-spacing="8">LANDMARK ARCHIVE</text>
+</svg>
